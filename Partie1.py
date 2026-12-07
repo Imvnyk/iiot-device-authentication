@@ -18,3 +18,25 @@ identifiant_B = deriver_identifiant(cle_publique_B)
 
 print("Capteur A :", identifiant_A)
 print("Passerelle B :", identifiant_B)
+
+message = "Temperature=23.5;Capteur=CAPTEUR-A1".encode()
+
+signature = cle_privee_A.sign(message)
+
+print("\nTest 1 : Message original")
+
+try:
+    cle_publique_A.verify(signature, message)
+    print("Signature valide")
+except Exception:
+    print("Signature invalide")
+
+message_modifie = "Temperature=99.9;Capteur=CAPTEUR-A1".encode()
+
+print("\nTest 2 : Message modifie")
+
+try:
+    cle_publique_A.verify(signature, message_modifie)
+    print("Signature valide")
+except Exception:
+    print("Signature invalide")
