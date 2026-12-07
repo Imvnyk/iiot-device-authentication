@@ -49,3 +49,13 @@ except PermissionError as e:
 
 vanne.reinitialiser("Alice", "Bob")
 print("Reinitialisation de Bob par Alice reussie")
+
+print("\nHistorique des commandes :")
+
+for date, appelant, commande in vanne.historique:
+    date_formatee = time.strftime(
+        "%d/%m/%Y %H:%M:%S", time.localtime(date)
+    )
+    print(date_formatee, "-", appelant, "-", commande)
+
+print("\nNombre de commandes enregistrees :", len(vanne.historique))
